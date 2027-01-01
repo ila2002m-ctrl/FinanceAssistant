@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2563eb">
+
+    <title>Твой финансовый Ассистент</title>
+    <meta name="theme-color" content="#f5f7fb">
+    <title>Твой финансовый Ассистент</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <header class="header">
+        <div class="brand">
+            <div class="brand-icon">₽</div>
+            <div>
+                <h1>Твой финансовый Ассистент</h1>
+                <p>Твои финансы под контролем</p>
+            </div>
+        </div>
+        <div class="avatar">И</div>
+    </header>
+
+    <main>
+
+        <section class="bbalance-card"    id="balanceSection" >
+            <div class="balance-top">
+                <span>Общий баланс</span>
+                <span class="balance-label">● Мои финансы</span>
+            </div>
+
+            <h2 id="balance">0 ₽</h2>
+            <p class="balance-caption">Твой текущий финансовый остаток</p>
+
+            <div class="balance-bottom">
+                <div>
+                    <span>Доходы</span>
+                    <strong id="income">0 ₽</strong>
+                </div>
+                <div>
+                    <span>Расходы</span>
+                    <strong id="expenses">0 ₽</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="actions"           id="actionsSection" >
+            <button class="action-button income-button" id="addIncome">
+                <span class="action-icon">＋</span>
+                <span>Добавить доход</span>
+            </button>
+
+            <button class="action-button expense-button" id="addExpense">
+                <span class="action-icon">−</span>
+                <span>Добавить расход</span>
+            </button>
+        </section>
+
+        <section class="section"          id="historySection">
+            <div class="section-heading">
+                <h3 id="historyTitle" >Последние операции</h3>
+                <span class="section-note">История</span>
+            </div>
+
+            <div class="filters">
+                <button class="filter active" data-filter="all">Все</button>
+                <button class="filter" data-filter="income">Доходы</button>
+                <button class="filter" data-filter="expense">Расходы</button>
+            </div>
+
+            <div id="transactions" class="transactions">
+                <div class="empty-state">
+                    <div class="empty-icon">₽</div>
+                    <h4>Пока нет операций</h4>
+                    <p>Добавь первый доход или расход,<br>чтобы начать вести финансы.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section statistics-section" id="statisticsSection">
+            <div class="section-heading">
+                <h3>Структура расходов</h3>
+                <span class="section-note">По категориям</span>
+            </div>
+
+            <div id="categories" class="categories">
+                <div class="empty-stat">
+                    Здесь появится статистика твоих расходов.
+                </div>
+            </div>
+        </section>
+
+<section class="section" id="settingsSection" hidden>
+
+    <div class="section-heading">
+        <h3>Настройки приложения</h3>
+    </div>
+
+    <div class="settings-card">
+        <h4>FinanceAssistant</h4>
+        <p>Твой личный финансовый помощник.</p>
+        <p>Версия приложения: 1.0</p>
+    </div>
+
+    <div class="settings-card">
+        <h4>Хранение данных</h4>
+        <p>Операции сохраняются на твоём устройстве.</p>
+
+        <button id="exportData" type="button">
+            Создать резервную копию
+        </button>
+<button id="importData" type="button">
+    Восстановить из резервной копии
+</button>
+
+<input
+    type="file"
+    id="importDataFile"
+    accept=".json,application/json"
+    hidden
+>
+        <button id="clearData" type="button">
+            Очистить историю операций
+        </button>
+    </div>
+
+</section>
+<div class="settings-footer">
+    <p>Твой финансовый Ассистент</p>
+    <span>Простота. Контроль. Финансовая ясность.</span>
+</div>
+    </main>
+
+    
+<footer>
+
+    <button class="footer-item active" data-page="home">
+        <span>⌂</span>
+        <small>Главная</small>
+    </button>
+
+    <button class="footer-item" data-page="operations">
+        <span>⇄</span>
+        <small>Операции</small>
+    </button>
+
+    <button class="footer-item" data-page="statistics">
+        <span>▥</span>
+        <small>Статистика</small>
+    </button>
+
+    <button class="footer-item" data-page="settings">
+        <span>⚙</span>
+        <small>Настройки</small>
+    </button>
+
+</footer>
+    
+
+</div>
+
+<!-- Окно добавления операции -->
+
+<dialog id="transactionDialog">
+    <form id="transactionForm">
+        <div class="modal-header">
+            <h3 id="dialogTitle">Новая операция</h3>
+            <button type="button" class="close-button" id="closeDialog">×</button>
+        </div>
+
+        <input type="hidden" id="type">
+
+        <label for="description">Название операции</label>
+<input
+    type="text"
+    id="description"
+    inputmode="text"
+    placeholder="Например, продукты"
+    maxlength="50"
+    required
+>
+            
+            
+            
+            
+            
+        
+
+        <label for="amount">Сумма в рублях</label>
+        <input
+            type="number"
+            id="amount"
+            placeholder="Например, 1500"
+            min="0.01"
+            step="0.01"
+            required
+        >
+
+        <label for="category">Категория</label>
+        <select id="category" required>
+            <option value="Продукты">Продукты</option>
+            <option value="Транспорт">Транспорт</option>
+            <option value="Зарплата">Зарплата</option>
+            <option value="Жильё">Жильё</option>
+            <option value="Развлечения">Развлечения</option>
+            <option value="Здоровье">Здоровье</option>
+            <option value="Покупки">Покупки</option>
+            <option value="Другое">Другое</option>
+        </select>
+
+        <label for="date">Дата операции</label>
+        <input type="date" id="date" required>
+
+        <button type="submit" class="submit-button">
+            Сохранить операцию
+        </button>
+    </form>
+</dialog>
+
+<script src="app.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+
+    window.addEventListener("load", function() {
+
+        navigator.serviceWorker.register("./service-worker.js")
+            .then(function() {
+                console.log("Приложение готово к автономной работе");
+            })
+            .catch(function(error) {
+                console.log("Ошибка Service Worker:", error);
+            });
+
+    });
+
+}
+</script>
+</body>
+</html>
